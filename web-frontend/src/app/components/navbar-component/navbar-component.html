@@ -1,0 +1,14 @@
+<header class="header">
+  <div class="logo">NotesApp</div>
+
+  <div class="nav">
+    <ng-container *ngIf="!(isLoggedIn$ | async); else loggedIn">
+      <button class="btn btn-login" (click)="onLoginClick()">Login</button>
+      <button class="btn btn-register" (click)="onRegisterClick()">Register</button>
+    </ng-container>
+
+    <ng-template #loggedIn>
+      <button class="btn btn-logout" (click)="onLogout()">Logout</button>
+    </ng-template>
+  </div>
+</header>

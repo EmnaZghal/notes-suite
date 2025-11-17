@@ -1,0 +1,59 @@
+<div class="home-container">
+
+  <app-navbar-component></app-navbar-component>
+
+  <ng-container *ngIf="isLoggedIn$ | async; else publicHome">
+    <section class="dashboard-section">
+      <app-dashboard></app-dashboard>
+    </section>
+  </ng-container>
+
+  <ng-template #publicHome>
+    <main class="public-container">
+      <section class="hero">
+        <h1>Discover Public Notes</h1>
+        <p>Explore ideas, stories, and tutorials shared by the community.</p>
+
+        <div class="search-bar">
+          <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            placeholder="Enter public link or token..."
+          />
+          <button (click)="onSearch()">Search</button>
+        </div>
+
+        <div *ngIf="error" class="error">{{ error }}</div>
+      </section>
+
+      <section class="notes-section" *ngIf="foundNote">
+        <h2>Public Note Found</h2>
+
+        <div class="note-card" (click)="openModal()">
+          <h3 class="note-title">{{ foundNote.title }}</h3>
+
+          <p class="note-content">
+            {{ foundNote.contentMd | slice:0:120 }}...
+          </p>
+
+          <p class="tags" *ngIf="foundNote.tags?.length">
+            <strong>Tags:</strong>
+            <span *ngFor="let tag of foundNote.tags; let last = last">
+              {{ tag }}<span *ngIf="!last">, </span>
+            </span>
+          </p>
+        </div>
+      </section>
+
+      <ng-template [ngIf]="!foundNote && !error">
+        <p class="hint">Enter a valid token to view a public note.</p>
+      </ng-template>
+
+      <app-note-details
+        *ngIf="showModal"
+        [note]="foundNote!"
+        (close)="closeModal()"
+      ></app-note-details>
+    </main>
+  </ng-template>
+</div>

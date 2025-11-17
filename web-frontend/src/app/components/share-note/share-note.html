@@ -1,0 +1,33 @@
+<div class="modal-overlay" (click)="cancel()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2>Share Note</h2>
+
+
+    <input
+      type="email"
+      placeholder="Enter user email"
+      [(ngModel)]="selectedEmail"
+      required
+      class="email-input"
+    />
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+
+
+    <div class="share-list" *ngIf="sharedUsers.length > 0">
+      <p class="share-title">Share list:</p>
+      <div class="share-item" *ngFor="let user of sharedUsers">
+        <span>{{ user.email }}</span>
+        <button class="delete-btn" (click)="deleteShare(user.id)">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button (click)="shareNote()" [disabled]="loading">
+        {{ loading ? 'Sharing...' : 'Share' }}
+      </button>
+    </div>
+  </div>
+</div>

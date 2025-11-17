@@ -1,0 +1,108 @@
+<div class="dashboard-container">
+
+
+  <div class="dashboard-header">
+    <div class="search-row">
+      <input type="text" placeholder="Search notes..." class="main-search" (keyup)="onSearch($event)" />
+
+      <button class="filter-btn" [class.active]="visibility === 'ALL'" (click)="setVisibility('ALL')">
+        All
+      </button>
+
+      <div class="filters">
+        <button class="filter-btn" [class.active]="visibility === 'PRIVATE'" (click)="setVisibility('PRIVATE')">
+          Private
+        </button>
+        <button class="filter-btn" [class.active]="visibility === 'SHARED'" (click)="setVisibility('SHARED')">
+          Shared
+        </button>
+        <button class="filter-btn" [class.active]="visibility === 'PUBLIC'" (click)="setVisibility('PUBLIC')">
+          Public
+        </button>
+      </div>
+    </div>
+
+    <div class="options-row">
+      <div class="tags-filter">
+        <label for="tagSearch">Filter by tag:</label>
+        <input id="tagSearch" type="text" placeholder="Enter tag name..." class="tag-search"
+          (keyup)="onTagSearch($event)" />
+      </div>
+
+      <div class="pagination-settings">
+        <label for="notesPerPage">Notes per page:</label>
+        <select id="notesPerPage" (change)="changePageSize($event)">
+          <option [value]="5">5</option>
+          <option [value]="10" selected>10</option>
+          <option [value]="20">20</option>
+        </select>
+
+        <button class="new-note-btn" (click)="showAddNote = true">
+          + New Note
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="note-card" *ngFor="let note of notes" (click)="openNoteDetails(note)">
+    <div class="note-header">
+      <h3>{{ note.title }}</h3>
+
+      <div class="note-actions" *ngIf="note.canManage">
+        <button class="edit-btn" (click)="openEditModal(note); $event.stopPropagation()">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+        <button class="delete-btn" (click)="deleteNote(note.id); $event.stopPropagation()">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+        <button class="share-btn" (click)="openShareModal(note); $event.stopPropagation()">
+          <i class="fa-solid fa-share-from-square"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag" *ngFor="let tag of note.tags">{{ tag }}</span>
+    </div>
+
+    <p class="updated">
+      Updated {{ note.updatedAt | date: 'short' }}
+    </p>
+
+    <p *ngIf="note.visibility === 'PUBLIC'" class="public-label">🌍 Public</p>
+    <p *ngIf="note.visibility === 'SHARED'" class="shared-label">👥 Shared</p>
+
+
+    <p *ngIf="!note.canManage && note.visibility === 'SHARED'" class="readonly-label">
+      🔒 Read Only
+    </p>
+  </div>
+
+  <p *ngIf="notes.length === 0" class="no-notes">
+    No notes found.
+  </p>
+</div>
+
+
+<div class="pagination">
+  <button class="page-btn" (click)="prevPage()" [disabled]="page === 0">
+    &lt;
+  </button>
+  <span class="page-number">Page {{ page + 1 }} / {{ totalPages }}</span>
+  <button class="page-btn" (click)="nextPage()" [disabled]="page >= totalPages - 1">
+    &gt;
+  </button>
+</div>
+
+
+<app-add-note *ngIf="showAddNote" (close)="showAddNote = false" (noteAdded)="onNoteAdded($event)"></app-add-note>
+
+<app-add-note *ngIf="showEditNote" [noteToEdit]="selectedNote" (close)="showEditNote = false"
+  (noteUpdated)="onNoteUpdated($event)"></app-add-note>
+
+<app-share-note *ngIf="showShareNote" [noteId]="selectedNoteId || ''" (close)="showShareNote = false"
+  (shared)="onNoteShared()"></app-share-note>
+
+<app-note-details *ngIf="showNoteDetails" [note]="selectedNoteForDetails!" (close)="closeNoteDetails()"
+  (visibilityChanged)="onVisibilityChanged()"></app-note-details>

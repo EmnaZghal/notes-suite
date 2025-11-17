@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: notes-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/notesdb
+    username: postgres
+    password: 1234
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        hibernate:
+          default_batch_fetch_size: 16
+      jdbc:
+        fetch_size: 16
+    open-in-view: false
+
+
+server:
+  port: 8080
+  address: 0.0.0.0
+
+app:
+  jwt:
+    secret: iKUb+annSYFFXaOox3ZvJhGD2NfqNpa9NLgu/0BxymDo0dBV6rof+iRFHLH0mNyByysVy5d/i78QL2HOgIXaYw==
+    expiration: 86400000
+
+logging:
+  level:
+    org.springframework.security: INFO
+
+

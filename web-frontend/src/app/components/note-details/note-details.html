@@ -1,0 +1,49 @@
+<div class="modal-overlay" (click)="close.emit()"></div>
+
+<div class="modal-content" (click)="$event.stopPropagation()">
+  <button class="close-btn" (click)="close.emit()">&times;</button>
+
+
+  <div class="modal-header">
+    <h2>{{ note.title }}</h2>
+
+    <div class="header-actions" *ngIf="note.canManage">
+      <button *ngIf="note.visibility !== 'PUBLIC'" class="edit-btn" (click)="makePublic()" [disabled]="isLoading">
+        <i class="fa-solid fa-link"></i>
+      </button>
+
+      <button *ngIf="note.visibility === 'PUBLIC'" class="edit-btn danger" (click)="makePrivate()" [disabled]="isLoading">
+        <i class="fa-solid fa-link-slash"></i>
+      </button>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+
+  <div class="meta-row">
+    <div class="tags-section">
+      <strong>Tags:</strong>
+      <span *ngFor="let tag of note.tags" class="tag">{{ tag }}</span>
+    </div>
+
+    <div class="visibility" [ngClass]="{'public': note.visibility === 'PUBLIC'}">
+      {{ note.visibility }}
+    </div>
+  </div>
+
+
+  <div class="note-body">
+    <markdown [data]="note.contentMd" [ngClass]="{readonly: !note.canManage}"></markdown>
+  </div>
+
+
+  <div *ngIf="publicLink" class="public-link">
+    <strong>Public link:</strong>
+    <a [href]="publicUrl" target="_blank">{{ publicUrl }}</a>
+  </div>
+
+  <div *ngIf="error" class="error-msg">
+    {{ error }}
+  </div>
+</div>

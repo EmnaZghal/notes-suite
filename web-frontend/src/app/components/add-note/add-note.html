@@ -1,0 +1,80 @@
+<div class="modal-backdrop" (click)="close.emit()"></div>
+
+<div class="modal">
+  <div class="modal-header">
+    <h2>{{ noteToEdit ? 'Edit Note' : 'Add New Note' }}</h2>
+    <button class="close-btn" (click)="close.emit()">✕</button>
+  </div>
+
+  <form [formGroup]="noteForm" (ngSubmit)="saveNote()" class="modal-body">
+
+    <!-- Titre -->
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" formControlName="title" placeholder="Enter note title..." />
+      <small class="error" *ngIf="noteForm.get('title')?.hasError('required') && noteForm.get('title')?.touched">
+        Title is required
+      </small>
+      <small class="error" *ngIf="noteForm.get('title')?.hasError('minlength') && noteForm.get('title')?.touched">
+        Title must be at least 3 characters long
+      </small>
+    </div>
+
+    <!-- Tags -->
+    <div class="form-group">
+      <label>Tags</label>
+      <div class="tag-input-row">
+        <input
+          type="text"
+          [formControl]="tagInputControl"
+          placeholder="Enter tag..."
+          (keyup.enter)="addTag()" />
+        <button type="button" (click)="addTag()">+</button>
+      </div>
+
+      <div class="tag-list">
+        <span class="tag-item" *ngFor="let tag of tags.controls; let i = index">
+          {{ tag.value }}
+          <button class="remove-tag" type="button" (click)="removeTag(i)">×</button>
+        </span>
+      </div>
+    </div>
+
+    <!-- Contenu Markdown -->
+    <div class="form-group">
+      <label>Content</label>
+
+      <!-- Toolbar -->
+      <div class="markdown-toolbar">
+        <button type="button" [class.active]="!showPreview" (click)="showPreview = false">✏️ Edit</button>
+        <button type="button" [class.active]="showPreview" (click)="showPreview = true">👁️ Preview</button>
+      </div>
+
+      <!-- Zone d'édition -->
+      <textarea *ngIf="!showPreview" rows="6" formControlName="contentMd"
+        placeholder="Write your note in Markdown..."></textarea>
+
+      <!-- Zone de prévisualisation -->
+      <div *ngIf="showPreview" class="markdown-preview">
+        <markdown [data]="noteForm.get('contentMd')?.value || ''"></markdown>
+      </div>
+
+      <small class="error"
+        *ngIf="noteForm.get('contentMd')?.hasError('required') && noteForm.get('contentMd')?.touched">
+        Content is required
+      </small>
+      <small class="error"
+        *ngIf="noteForm.get('contentMd')?.hasError('maxSize') && noteForm.get('contentMd')?.touched">
+        Content exceeds 50 KB limit
+      </small>
+    </div>
+
+    <!-- Boutons -->
+    <div class="modal-footer">
+      <button class="cancel-btn" type="button" (click)="close.emit()">Cancel</button>
+      <button class="save-btn" type="submit" [disabled]="isSubmitting">
+        {{ noteToEdit ? 'Update' : 'Save' }}
+      </button>
+    </div>
+  </form>
+</div>

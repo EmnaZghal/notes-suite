@@ -1,0 +1,65 @@
+name: note_app
+description: "Flutter mobile app for collaborative note management."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # --- Database local (SQLite)
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  path_provider: ^2.1.2
+
+  # --- Offline & Network
+  connectivity_plus: ^7.0.0
+
+  # --- State Management
+  flutter_riverpod: ^2.6.1
+  equatable: ^2.0.5
+
+  # --- API & Security
+  dio: ^5.4.0
+  flutter_secure_storage: ^9.2.4
+  flutter_dotenv: ^6.0.0
+  json_annotation: ^4.9.0
+  jwt_decoder: ^2.0.1
+  crypto: ^3.0.3
+  logger: ^2.2.0
+
+  # --- Preferences
+  shared_preferences: ^2.3.2
+
+  # --- UI & Rendering
+  google_fonts: ^6.2.1
+  markdown_widget: ^2.3.1
+  pull_to_refresh: ^2.0.0
+  fluttertoast: ^9.0.0
+  lottie: ^3.1.2
+  url_launcher: ^6.3.0
+  flutter_svg: ^2.0.10
+  flex_color_scheme: ^8.3.1
+  dynamic_color: ^1.7.0
+
+  # --- 🔥 Offline storage (Ajout nécessaire)
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.8
+  json_serializable: ^6.7.1
+  mockito: ^5.4.4
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

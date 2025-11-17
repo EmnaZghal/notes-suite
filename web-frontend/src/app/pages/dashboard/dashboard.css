@@ -1,0 +1,327 @@
+.dashboard-container {
+  padding: 2rem 3rem;
+  font-family: "Poppins", sans-serif;
+  background-color: #f9fafb;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.main-search {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: 0.2s;
+  background-color: white;
+  min-width: 280px;
+}
+
+.main-search:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background-color: #f9fafb;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.options-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tags-filter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.tags-filter label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.95rem;
+}
+
+.tag-search {
+  width: 250px;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.pagination-settings {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.pagination-settings label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.pagination-settings select {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.9rem;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.pagination-settings select:hover,
+.pagination-settings select:focus {
+  border-color: #007bff;
+}
+
+.new-note-btn {
+  padding: 0.6rem 1rem;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.new-note-btn:hover {
+  background-color: #0056d2;
+}
+
+.notes-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.note-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  margin-bottom: 20px;
+}
+
+.note-card:hover {
+  border-color: #0056d2;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #111827;
+  font-weight: 600;
+}
+
+.note-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.edit-btn {
+  border: none;
+  background: #e0f2fe;
+  color: #0369a1;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: #0284c7;
+  color: white;
+}
+
+.delete-btn {
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+  color: white;
+}
+
+.share-btn {
+  border: none;
+  background: #c4ffb6;
+  color: #42c920;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+  background-color: #5ece3f;
+  color: white;
+}
+
+.tags {
+  margin: 0.6rem 0;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background-color: #f3f4f6;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+.tag.shared {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.tag.public {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.tag.outline {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.updated {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 0.4rem;
+}
+
+.public-label {
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.page-btn {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.page-btn:hover {
+  border-color: #0056d2;
+  color: #0056d2;
+}
+
+.page-number {
+  padding: 0.4rem 0.8rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.page-number:hover {
+  background-color: #e0e7ff;
+}
+
+.page-number.active {
+  background-color: #007bff;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .options-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-settings {
+    justify-content: space-between;
+  }
+
+  .new-note-btn {
+    width: 100%;
+  }
+
+  .main-search {
+    width: 100%;
+  }
+}
+.shared-label {
+  color: #007bff;
+  font-weight: 500;
+}

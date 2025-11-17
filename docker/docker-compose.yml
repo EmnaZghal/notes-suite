@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:17.5-alpine3.21
+    container_name: notes-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: notesdb
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - notes-network
+
+  api:
+    build:
+      context: ../backend-spring
+    container_name: notes-api
+    restart: always
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/notesdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 1234
+    ports:
+      - "8080:8080"
+    networks:
+      - notes-network
+
+  web:
+    build:
+      context: ../web-frontend
+    container_name: notes-web
+    restart: always
+    depends_on:
+      - api
+    ports:
+      - "8081:80"    # <-- CORRECTION IMPORTANTE
+    networks:
+      - notes-network
+
+networks:
+  notes-network:
+
+volumes:
+  postgres_data:
